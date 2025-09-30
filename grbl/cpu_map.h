@@ -168,10 +168,10 @@
       #define DUAL_DIRECTION_BIT  3  // Uno Analog Pin 3
       #define DIRECTION_MASK_DUAL ((1<<DUAL_DIRECTION_BIT))
 
-      // NOTE: Dual axis limit is shared with the z-axis limit pin by default. Pin used must be on the same port
-      // as other limit pins.
-      #define DUAL_LIMIT_BIT    Z_LIMIT_BIT
-      #define LIMIT_MASK        ((1<<X_LIMIT_BIT)|(1<<Y_LIMIT_BIT)|(1<<Z_LIMIT_BIT)|(1<<DUAL_LIMIT_BIT))
+  // X2-Limit auf D13 (PB5) als eigenen Eingang nutzen
+  #define X2_LIMIT_BIT 5  // Uno Digital Pin 13 (PB5)
+  #define DUAL_LIMIT_BIT X2_LIMIT_BIT
+  #define LIMIT_MASK        ((1<<X_LIMIT_BIT)|(1<<Y_LIMIT_BIT)|(1<<Z_LIMIT_BIT)|(1<<X2_LIMIT_BIT))
 
       // Define coolant enable output pins.
       // NOTE: Coolant flood moved from A3 to A4. Coolant mist not supported with dual axis feature on Arduino Uno.
